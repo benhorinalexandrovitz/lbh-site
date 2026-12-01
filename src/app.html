@@ -292,7 +292,7 @@ window.__resources = {
 
 <section aria-labelledby="fl-h" style="padding:clamp(56px,7vw,96px) 0;border-top:1px solid rgba(238,233,223,.1)">
 <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 80px">
-<div style="display:flex;flex-direction:column;gap:16px"><h2 id="fl-h" style="margin:0;font-size:12px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#C2A36B">{{ INV.leadersH }}</h2><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px"><sc-for list="{{ fundLeaders }}" as="l"><li><a href="{{ l.href }}" style="display:flex;align-items:center;gap:14px;color:#EEE9DF;text-decoration:none" style-hover="color:#E0C690"><img src="{{ l.img }}" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:#1E2E46;filter:{{ tone }}"><span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:16px;font-weight:600">{{ l.name }}</span><span style="font-size:13px;color:#A9AFB8">{{ l.title }}</span></span></a></li></sc-for></ul></div>
+<div style="display:flex;flex-direction:column;gap:16px"><h2 id="fl-h" style="margin:0;font-size:12px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#C2A36B">{{ INV.leadersH }}</h2><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px"><sc-for list="{{ fundLeaders }}" as="l"><li><a href="{{ l.href }}" style="display:flex;align-items:center;gap:14px;color:#EEE9DF;text-decoration:none" style-hover="color:#E0C690"><img src="{{ l.img }}" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:#1E2E46;filter:{{ tone }}"><span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:16px;font-weight:600">{{ l.name }}</span><span style="font-size:13px;color:#A9AFB8">{{ l.title }}</span></span></a></li></sc-for><sc-for list="{{ fundPartners }}" as="q"><li style="display:flex;align-items:center;gap:14px;color:#EEE9DF"><span aria-hidden="true" style="width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#1E2E46;border:1px solid #2C3D57;color:#C2A36B;font-size:15px;font-weight:600">{{ q.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:16px;font-weight:600">{{ q.name }}</span><span style="font-size:13px;color:#A9AFB8">{{ q.title }}</span></span></li></sc-for></ul></div>
 <div style="display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#C2A36B">{{ INV.otherH }}</h2><ul style="list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(238,233,223,.14)"><sc-for list="{{ otherFunds }}" as="c"><li style="border-top:1px solid rgba(238,233,223,.14)"><a href="{{ c.href }}" style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;text-decoration:none;color:#EEE9DF" style-hover="color:#E0C690"><span style="font-weight:600">{{ c.name }}</span><span style="font-size:14px;color:#A9AFB8">{{ c.sector }} {{ arrow }}</span></a></li></sc-for></ul></div>
 </div>
 </section>
@@ -625,7 +625,7 @@ class Component extends DCLogic {
     const retCols = 'minmax(150px,1.6fr) repeat(6,minmax(70px,1fr))';
     const srcItem = (x) => ({ outlet: x.outlet[lang], date: x.date, dateL: this.dateL(x.date, lang), url: x.url, title: x[lang].title, summary: x[lang].summary, topic: C.media[lang].topics[x.topic] });
 
-    let fund = null, blocks = [], fundLeaders = [], otherFunds = [];
+    let fund = null, blocks = [], fundLeaders = [], fundPartners = [], otherFunds = [];
     if (key === 'fund') {
       fund = fundBySlug[slug];
       const dark = { bg: '#0E1724', fg: '#EEE9DF' }, light = { bg: '#F4F1EA', fg: '#1D2633' }, darker = { bg: '#0A111B', fg: '#EEE9DF' }, sand = { bg: '#EAE5DA', fg: '#1D2633' };
@@ -658,6 +658,7 @@ class Component extends DCLogic {
       });
       blocks.forEach((o, i) => { const prev = blocks[i - 1]; o.pad = (prev && prev.bg === o.bg ? '0' : 'clamp(56px,7vw,96px)') + ' 0 clamp(56px,7vw,96px)'; });
       fundLeaders = (C.funds.find(f => f.slug === slug).leaders || []).map(s => bySlug[s]).filter(Boolean);
+      fundPartners = (C.funds.find(f => f.slug === slug).partners || []).map(x => ({ name: x[lang][0], title: x[lang][1], ini: x.en[0].split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() }));
       otherFunds = funds.filter(f => f.slug !== slug);
     }
 
@@ -702,7 +703,7 @@ class Component extends DCLogic {
       H, kpis, pillars, people, founders, members, funds,
       A: { ...A, track: A.track.map(([name, text, sl]) => ({ name, text, href: href('investments/' + sl) })), facts: A.facts.map(([k, v]) => ({ k, v: v === '@site' ? C.site.url + '/' + lang + '/' : v })), faq: A.faq.map(([q, a]) => ({ q, a })) },
       IV: { ...IVs, exp: IVs.exp.map(([org, role, ps]) => ({ org, role, person: bySlug[ps] ? bySlug[ps].name : '', href: href('team/' + ps) })) },
-      RT, retCols, fund, blocks, fundLeaders, otherFunds, INV, disclosure,
+      RT, retCols, fund, blocks, fundLeaders, fundPartners, otherFunds, INV, disclosure,
       person, others, toc, P, TM: C.team[lang], MD: C.media[lang], media,
       S: { ...C.strategy[lang], stages: C.strategy[lang].stages.map(([h2, p, ex], i) => ({ num: num(i), h: h2, p, ex })) },
       LG: LGsrc ? { updated: LGsrc.updated, sections: LGsrc.sections.map(([h, p]) => ({ h, p: p === '@disclosure' ? disclosure : [p] })) } : null,
