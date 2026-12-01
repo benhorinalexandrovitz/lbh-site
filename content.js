@@ -374,7 +374,7 @@ window.LBH = {
   founders: ['ofer-linchevski', 'shimon-ben-hamo'],
   people: [
     { slug: 'ofer-linchevski', published: true, img: 'assets/team/ofer-linchevski.webp',
-      he: { name: 'עופר לינצ\'בסקי', title: 'שותף מייסד', prev: 'מנכ"ל אגד החזקות, רכבת ישראל, AFI אירופה, קבוצת ממן וקבוצת גדות', seoTitle: 'עופר לינצ\'בסקי | שותף מייסד, LBH',
+      he: { name: 'עופר לינצ\'בסקי', title: 'שותף מייסד', prev: 'מנכ"ל אגד החזקות, רכבת ישראל, AFI אירופה וקבוצת ממן', seoTitle: 'עופר לינצ\'בסקי | שותף מייסד, LBH',
         summary: 'עופר לינצ\'בסקי הוא שותף מייסד בקבוצת LBH ומנכ"ל קבוצת גדות. בעל כ-30 שנות ניסיון, ובהן 22 שנים כמנכ"ל של חברות תשתית, תחבורה ולוגיסטיקה בהיקפים של מיליארדי שקלים.',
         card: 'מנכ"ל קבוצת גדות. לשעבר מנכ"ל אגד החזקות, רכבת ישראל, AFI אירופה וקבוצת ממן.',
         stats: [['30', 'שנות ניסיון כמנכ"ל, יו"ר, דירקטור ושותף בקרנות'], ['5', 'כהונות כמנכ"ל של חברות גדולות בארץ ובחו"ל'], ['5.8', 'מיליארד ש"ח, היקף נכסים תחת ניהול (AUM) ב-LBH'], ['7.9x', 'תשואה על ההשקעות בדן תחבורה']],
@@ -387,7 +387,7 @@ window.LBH = {
         expertise: ['תשתיות ותחבורה', 'לוגיסטיקה ושרשראות אספקה', 'ניהול פעילות בינלאומית', 'השבחה והצפת ערך', 'ניהול משברים ותהליכי שינוי'],
         milestones: ['כהונה כמנכ"ל של חמש חברות גדולות בארץ ובחו"ל', 'הובלת התרחבות גדות לאירופה ולארצות הברית', 'בניית שרשרת אספקה עצמאית לכימיקלים, שמנים ודלקים'],
         orgs: ['אגד החזקות', 'רכבת ישראל', 'AFI אירופה', 'קבוצת ממן', 'קבוצת גדות', 'משרד האוצר'] },
-      en: { name: 'Ofer Linchevski', title: 'Founding Partner', prev: 'CEO, Egged Holdings, Israel Railways, AFI Europe, Maman Group and Gadot Group', seoTitle: 'Ofer Linchevski | Founding Partner, LBH',
+      en: { name: 'Ofer Linchevski', title: 'Founding Partner', prev: 'CEO, Egged Holdings, Israel Railways, AFI Europe and Maman Group', seoTitle: 'Ofer Linchevski | Founding Partner, LBH',
         summary: 'Ofer Linchevski is a Founding Partner of LBH and CEO of Gadot Group. He has some 30 years of experience, including 22 years as CEO of infrastructure, transportation and logistics companies operating at a scale of billions of shekels.',
         card: 'CEO of Gadot Group. Former CEO of Egged Holdings, Israel Railways, AFI Europe and Maman Group.',
         stats: [['30', 'Years as CEO, chairman, director and fund partner'], ['5', 'CEO roles at major companies in Israel and abroad'], ['NIS 5.8B', 'LBH assets under management (AUM)'], ['7.9x', 'Return on the investments in Dan Transportation']],
