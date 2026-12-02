@@ -362,7 +362,7 @@ window.__resources = {
 <span style="font-size:12px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#C2A36B">LBH · {{ person.title }}</span>
 <h1 id="person-h" style="margin:0;font-family:var(--fh);font-weight:var(--hw);letter-spacing:var(--ls);font-size:calc(var(--hs) * clamp(48px,6.4vw,96px));line-height:1;animation:lbhUp .9s cubic-bezier(.2,.7,.2,1) both">{{ person.name }}</h1>
 <span style="width:48px;height:1px;background:#C2A36B"></span>
-<p style="margin:0;max-width:620px;font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:#CFC9BD;text-wrap:pretty">{{ person.summary }}</p>
+<p style="margin:0;max-width:620px;font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:#CFC9BD;text-wrap:pretty">{{ person.summary }}</p><sc-if value="{{ person.hasLead2 }}"><p style="margin:0;max-width:620px;font-size:clamp(16px,1.2vw,18px);line-height:1.7;color:#A9AFB8;text-wrap:pretty">{{ person.lead2 }}</p></sc-if>
 </div>
 <div style="max-width:440px;width:100%;justify-self:end;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(180deg,#1E2E46,#142133)"><img src="{{ person.img }}" alt="{{ person.alt }}" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)"></div>
 </div>
@@ -379,7 +379,7 @@ window.__resources = {
 <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:flex;flex-wrap:wrap;gap:56px clamp(40px,6vw,96px);align-items:flex-start">
 <aside class="lbh-aside" aria-label="{{ person.name }}" style="flex:1 1 260px;max-width:360px;top:110px;display:flex;flex-direction:column;border-top:2px solid #A58B61">
 <dl style="margin:0;display:flex;flex-direction:column">
-<div style="padding:18px 0;border-bottom:1px solid #D8D5CE;display:flex;flex-direction:column;gap:4px"><dt style="font-size:11px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#7A6235">{{ P.factRole }}</dt><dd style="margin:0;font-size:16px;font-weight:600">{{ person.title }}</dd></div>
+<div style="padding:18px 0;border-bottom:1px solid #D8D5CE;display:flex;flex-direction:column;gap:4px"><dt style="font-size:11px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#7A6235">{{ P.factRole }}</dt><dd style="margin:0;font-size:16px;font-weight:600">{{ person.roleFull }}</dd></div>
 <div style="padding:18px 0;border-bottom:1px solid #D8D5CE;display:flex;flex-direction:column;gap:4px"><dt style="font-size:11px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#7A6235">{{ P.factAffil }}</dt><dd style="margin:0;font-size:16px"><a href="{{ links.about }}" style="color:#1D2633">LBH</a></dd></div>
 <div style="padding:18px 0;border-bottom:1px solid #D8D5CE;display:flex;flex-direction:column;gap:4px"><dt style="font-size:11px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#7A6235">{{ P.factPrev }}</dt><dd style="margin:0;font-size:16px">{{ person.prev }}</dd></div>
 </dl>
@@ -666,7 +666,7 @@ class Component extends DCLogic {
     if (key === 'profile') {
       const src = C.people.find(p => p.slug === slug); const L = src[lang];
       const related = funds.filter(f => (f.leaders || []).includes(src.slug));
-      person = { ...L, slug: src.slug, img: this.asset(src.img), alt: L.name + ', ' + L.title + ', LBH', hasMiles: L.milestones.length > 0, hasOrgs: L.orgs.length > 0,
+      person = { ...L, slug: src.slug, img: this.asset(src.img), alt: L.name + ', ' + L.title + ', LBH', roleFull: L.role || L.title, hasLead2: !!L.lead2, hasMiles: L.milestones.length > 0, hasOrgs: L.orgs.length > 0,
         hasStats: (L.stats || []).length > 0, stats: (L.stats || []).map(([v, l]) => ({ v, l })), miles: L.milestones.map((t, i) => ({ num: num(i), t })), related, hasRelated: related.length > 0 };
       others = people.filter(p => p.slug !== src.slug);
       toc = [['bio', P.bioH], ['roles', P.rolesH], ['expertise', P.expH]].concat(person.hasMiles ? [['milestones', P.milesH]] : []).concat(person.hasOrgs ? [['orgs', P.orgsH]] : []).concat(person.hasRelated ? [['related', P.relH]] : [])

@@ -25,7 +25,7 @@ SITE = data['url'].rstrip('/')
 BASE = urlparse(SITE + '/').path            # e.g. /lbh-site/
 ROUTES = data['routes']
 GENERATED_DIRS = ['he', 'en']
-OLD = {'contact': 'about', 'faq': 'about', 'track-record': 'investments', 'insights': '', 'checklist': ''}
+OLD = {'team/dori-grossman': 'team/dory-grossman', 'contact': 'about', 'faq': 'about', 'track-record': 'investments', 'insights': '', 'checklist': ''}
 REMOVED_PEOPLE = ['moni-katz', 'mordy-ben-ami'] + data['removedPeople']
 
 HASH_REDIRECT = ('<script>(function(){var h=location.hash;if(h.indexOf("#/")!==0)return;var B=%s,K=%s,O=%s;'
