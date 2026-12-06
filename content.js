@@ -61,15 +61,15 @@ window.LBH = {
 
   meta: {
     home: { he: [`LBH | קבוצת השקעות - תשתיות, תחבורה, לוגיסטיקה והשבחת חברות`, `LBH היא קבוצת השקעות ישראלית שהקימו עופר לינצ'בסקי ושמעון בן חמו. הקבוצה מנהלת את קרנות דן, גדות ומנקאי, ומשלבת ניסיון ניהולי בכיר עם מומחיות בהשקעות והשבחת חברות.`],
-            en: [`LBH | Israeli Investment Group - Infrastructure, Transportation & Value Creation`, `LBH is an Israeli investment group founded by Ofer Linchevski and Shimon Ben Hamo. It manages the Dan, Gadot and Mankai funds, combining senior executive experience with investment expertise and value creation.`] },
+            en: [`LBH | Israeli Investment Group in Infrastructure & Transport`, `LBH is an Israeli investment group founded by Ofer Linchevski and Shimon Ben Hamo. It manages the Dan, Gadot and Mankai funds, combining senior executive experience with investment expertise and value creation.`] },
     about: { he: [`אודות LBH | קבוצת השקעות בהובלת עופר לינצ'בסקי ושמעון בן חמו`, `על קבוצת LBH: מייסדים בעלי ניסיון ניהולי בכיר, שלוש קרנות השקעה וגישה אקטיבית להשבחת חברות ובניית פלטפורמות.`],
-             en: [`About LBH | Investment Group Led by Ofer Linchevski and Shimon Ben Hamo`, `About LBH: founders with senior executive experience, three investment funds and an active approach to value creation and platform building.`] },
+             en: [`About LBH | Founded by Ofer Linchevski & Shimon Ben Hamo`, `About LBH: founders with senior executive experience, three investment funds and an active approach to value creation and platform building.`] },
     investments: { he: [`ההשקעות והרקורד שלנו | דן, גדות ומנקאי | LBH`, `שלוש קרנות ההשקעה של LBH - דן תחבורה, גדות ומנקאי: מהלכי השבחה, נתוני צמיחה ותוצאות.`],
-                   en: [`Our Investments & Track Record | Dan, Gadot and Mankai | LBH`, `LBH's three investment funds - Dan Transportation, Gadot and Mankai: value creation, growth data and results.`] },
+                   en: [`Our Investments | Dan, Gadot and Mankai | LBH`, `LBH's three investment funds - Dan Transportation, Gadot and Mankai: value creation, growth data and results.`] },
     dan: { he: [`דן תחבורה | השקעת LBH, השבחה ומימוש`, `סיפור ההשקעה של LBH בדן תחבורה: פיתוח פעילות הליבה, התייעלות, השקעות בתשתיות, צמיחה עסקית ומימוש ההשקעה בשנת 2026, ופיצול דן נדל"ן.`],
            en: [`Dan Transportation | LBH Investment & Value Creation`, `Explore LBH's investment in Dan Transportation, including operational improvements, business expansion, infrastructure development, the 2026 exit and the Dan Real Estate separation.`] },
     gadot: { he: [`גדות ונמל חיפה | השקעות קבוצת LBH בלוגיסטיקה ותשתיות`, `ההשקעה של LBH בגדות: שרשרת אספקה לכימיקלים, שמנים ודלקים, רכישת נמל חיפה לצד Adani Ports, התרחבות לאירופה ולארה"ב ורכישות משלימות.`],
-             en: [`Gadot & Haifa Port | LBH Logistics & Infrastructure Investment`, `LBH's investment in Gadot: a supply chain for chemicals, oils and fuels, the Haifa Port acquisition with Adani Ports, expansion into Europe and the US, and add-on acquisitions.`] },
+             en: [`Gadot & Haifa Port | LBH Logistics Investment`, `LBH's investment in Gadot: a supply chain for chemicals, oils and fuels, the Haifa Port acquisition with Adani Ports, expansion into Europe and the US, and add-on acquisitions.`] },
     mankai: { he: [`מנקאי והינומן | השקעת פוד-טק של מייסדי LBH`, `רכישת חברת הפוד-טק הינומן, המגדלת את צמח המנקאי בקיבוץ בארי, ב-2022: שיקום הפעילות לאחר 7 באוקטובר ופיתוח שווקים בינלאומיים.`],
               en: [`Mankai & Hinoman | LBH FoodTech Investment`, `The 2022 acquisition of food-tech company Hinoman, grower of the Mankai plant at Kibbutz Be'eri: business recovery after October 7 and international market development.`] },
     media: { he: [`בתקשורת | פרסומים על LBH, דן, גדות ומנקאי`, `פרסומים עיתונאיים ומקצועיים מאומתים על קבוצת LBH, מייסדיה ועסקאותיה: דן תחבורה, דן נדל"ן, גדות ונמל חיפה, והינומן.`],
@@ -597,7 +597,7 @@ window.LBH = {
     he: { bioH: 'ביוגרפיה', rolesH: 'תפקידים נבחרים', expH: 'תחומי מומחיות', milesH: 'אבני דרך', orgsH: 'ארגונים', relH: 'השקעות שבהן מעורב',
       factRole: 'תפקיד ב-LBH', factAffil: 'שיוך', factPrev: 'ניסיון קודם', milesNote: 'הישגים אישיים, בנפרד מביצועי החברות.', statsNote: 'הנתונים מתייחסים לפעילויות שבהן היה מעורב ואינם היקפי פעילות של LBH, אלא אם צוין אחרת.', toc: 'בעמוד זה' },
     en: { bioH: 'Biography', rolesH: 'Selected roles', expH: 'Areas of expertise', milesH: 'Milestones', orgsH: 'Organizations', relH: 'Investments involved in',
-      factRole: 'Role at LBH', factAffil: 'Affiliation', factPrev: 'Previously', milesNote: 'Personal contributions, shown separately from company performance.', statsNote: 'Figures refer to the activities he or she was involved in and are not LBH figures unless stated.', toc: 'On this page' }
+      factRole: 'Role at LBH', factAffil: 'Affiliation', factPrev: 'Previously', milesNote: 'Personal contributions, shown separately from company performance.', statsNote: 'Figures refer to activities this person was involved in and are not LBH figures unless stated.', toc: 'On this page' }
   },
 
   /* Disclosure (draft for legal review) */

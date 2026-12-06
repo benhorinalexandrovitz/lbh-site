@@ -124,7 +124,14 @@ def main():
             sm.append('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <xhtml:link rel="alternate" hreflang="he-IL" href="%s"/>\n    <xhtml:link rel="alternate" hreflang="en" href="%s"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n  </url>' % (loc(l, r), today, loc('he', r), loc('en', r), loc('he', r)))
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
-    open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nDisallow: %ssrc/\n\nSitemap: %s/sitemap.xml\n' % (BASE, SITE))
+    ai_bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot']
+    rob = 'User-agent: *\nAllow: /\nDisallow: %ssrc/\n\n' % BASE
+    rob += ''.join('User-agent: %s\n' % b for b in ai_bots) + 'Allow: /\nDisallow: %ssrc/\n\nSitemap: %s/sitemap.xml\n' % (BASE, SITE)
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(rob)
+    # llms.txt: keep every URL on the configured domain
+    lp = os.path.join(ROOT, 'llms.txt'); lt = open(lp, encoding='utf-8').read()
+    lt = re.sub(r'https?://[^/\s)]+(/lbh-site)?(?=/(he|en|sitemap\.xml|llms\.txt)\b)', SITE, lt)
+    open(lp, 'w', encoding='utf-8').write(lt)
     print('Built %d pages, %d redirect stubs, sitemap with %d URLs.' % (len(pages) - 1, n_stub, len(ROUTES) * 2))
 
 if __name__ == '__main__':

@@ -2,4 +2,17 @@ User-agent: *
 Allow: /
 Disallow: /lbh-site/src/
 
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /lbh-site/src/
+
 Sitemap: https://benhorinalexandrovitz.github.io/lbh-site/sitemap.xml
