@@ -149,12 +149,12 @@ window.LBH = {
   /* ---------- Investment funds ---------- */
   funds: [
     { slug: 'dan', published: true, visual: 'photo', card: '03-home-investment-dan', hero: '12-dan-transport-hero', leaders: ['ofer-linchevski', 'shimon-ben-hamo'], partners: [{ he: ['Value Base', 'שותף מייסד'], en: ['Value Base', 'Founding Partner'] }],
-      he: { name: 'דן תחבורה', eyebrow: 'קרן 1 · 2020', sector: 'תחבורה ותשתיות',
+      he: { name: 'דן תחבורה', eyebrow: 'קרן 1 · 2019', sector: 'תחבורה ותשתיות',
         short: 'מהלך ההשבחה של קבוצת דן: פיתוח פעילות התחבורה, התייעלות, ייזום תשתיות ובניית פלטפורמת צמיחה. השליטה בדן תחבורה נמכרה ב-2026 לפי שווי חברה אפקטיבי של כ-2.8 מיליארד ש"ח.',
         title: 'דן תחבורה - מחברת תחבורה מסורתית לפלטפורמת תשתיות צומחת',
         lead: 'ההשקעה בדן מדגימה את יכולתה של LBH לזהות פוטנציאל בחברה ותיקה, להוביל תהליכי שינוי תפעוליים ועסקיים, לפתח מנועי צמיחה וליצור פלטפורמה רחבה בתחומי התחבורה והתשתיות.',
         visualAlt: 'איור מופשט של קווי תחבורה' },
-      en: { name: 'Dan Transportation', eyebrow: 'Fund 1 · 2020', sector: 'Transportation & Infrastructure',
+      en: { name: 'Dan Transportation', eyebrow: 'Fund 1 · 2019', sector: 'Transportation & Infrastructure',
         short: 'The Dan Group value creation plan: growing the transportation business, operational efficiency, infrastructure initiatives and a growth platform. Control of Dan Transportation was sold in 2026 at an effective valuation of about NIS 2.8 billion.',
         title: 'Dan Transportation - From a Legacy Operator to a Growing Infrastructure Platform',
         lead: 'The Dan investment demonstrates LBH\'s ability to identify potential in an established company, lead operational and business change, develop growth engines and build a broad transportation and infrastructure platform.',
