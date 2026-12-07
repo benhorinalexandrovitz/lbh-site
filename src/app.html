@@ -120,7 +120,7 @@ window.__resources = {
 <nav aria-label="Breadcrumb"><ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:#8E96A3"><sc-for list="{{ crumbs }}" as="c"><li style="display:flex;gap:8px"><sc-if value="{{ c.link }}"><a href="{{ c.href }}" style="color:#A9AFB8;text-decoration:none" style-hover="color:#EEE9DF">{{ c.label }}</a><span aria-hidden="true">/</span></sc-if><sc-if value="{{ c.last }}"><span aria-current="page" style="color:#EEE9DF">{{ c.label }}</span></sc-if></li></sc-for></ol></nav>
 <h1 id="page-h" style="margin:0;max-width:1100px;font-family:var(--fh);font-weight:var(--hw);letter-spacing:var(--ls);font-size:calc(var(--hs) * clamp(42px,6vw,88px));line-height:1.04;text-wrap:balance;animation:lbhUp .9s cubic-bezier(.2,.7,.2,1) both">{{ hero.h1 }}</h1>
 <sc-if value="{{ hero.lead }}"><div style="display:flex;gap:24px;align-items:flex-start"><span style="flex:none;width:36px;height:1px;background:#C2A36B;margin-top:15px"></span><p style="margin:0;max-width:780px;font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:#CFC9BD;text-wrap:pretty">{{ hero.lead }}</p></div></sc-if>
-<sc-if value="{{ hero.hasImg }}"><figure style="margin:12px 0 0;display:flex;flex-direction:column;gap:8px"><img src="{{ hero.img }}" alt="{{ hero.alt }}" width="1600" height="900" fetchpriority="high" style="width:100%;height:auto;aspect-ratio:21/8;object-fit:cover;display:block;animation:lbhFade 1.2s .2s both"><figcaption style="font-size:12px;color:#8E96A3">{{ ui.illus }}</figcaption></figure></sc-if>
+<sc-if value="{{ hero.hasImg }}"><figure style="margin:12px 0 0;display:flex;flex-direction:column;gap:8px"><img src="{{ hero.img }}" alt="{{ hero.alt }}" width="1600" height="900" fetchpriority="high" style="width:100%;height:auto;aspect-ratio:21/8;object-fit:cover;display:block;animation:lbhFade 1.2s .2s both"><figcaption style="font-size:12px;color:#8E96A3">{{ hero.cap }}</figcaption></figure></sc-if>
 </div>
 </section>
 </sc-if>
@@ -200,17 +200,9 @@ window.__resources = {
 </article></sc-for>
 </div>
 </section>
-<section aria-labelledby="ret-h" style="background:#F4F1EA;color:#1D2633;padding:clamp(64px,9vw,120px) 0">
+<section aria-labelledby="disc-h" style="background:#F4F1EA;color:#1D2633;padding:clamp(64px,9vw,120px) 0">
 <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:flex;flex-direction:column;gap:24px">
-<h2 id="ret-h" style="margin:0;font-family:var(--fh);font-weight:var(--hw);letter-spacing:var(--ls);font-size:calc(var(--hs) * clamp(28px,3vw,44px));line-height:1.1">{{ IV.returnsH }}</h2>
-<p style="margin:0;font-size:16px;color:#4E5664">{{ IV.returnsIntro }}</p>
-<div style="overflow-x:auto"><div role="table" aria-label="{{ IV.returnsH }}" style="min-width:720px;font-size:15px">
-<div role="rowgroup"><div role="row" style="display:grid;grid-template-columns:{{ retCols }};border-bottom:2px solid #1D2633"><span role="columnheader" style="padding:12px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7A6235">{{ RT.first }}</span><sc-for list="{{ RT.rest }}" as="c"><span role="columnheader" style="padding:12px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7A6235;text-align:center">{{ c }}</span></sc-for></div></div>
-<div role="rowgroup"><sc-for list="{{ RT.all }}" as="r"><div role="row" style="display:grid;grid-template-columns:{{ retCols }};border-bottom:1px solid #D8D5CE"><span role="rowheader" style="padding:14px 10px;font-weight:600">{{ r.name }}</span><sc-for list="{{ r.v }}" as="v"><span role="cell" dir="ltr" style="padding:14px 10px;font-variant-numeric:tabular-nums;text-align:center">{{ v }}</span></sc-for></div></sc-for></div>
-</div></div>
-<dl style="margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 32px;font-size:14px;color:#4E5664"><sc-for list="{{ RT.defs }}" as="d"><div style="display:flex;gap:10px"><dt dir="ltr" style="font-weight:600;color:#1D2633;flex:none">{{ d.t }}</dt><dd style="margin:0">{{ d.d }}</dd></div></sc-for></dl>
-<p style="margin:0;font-size:13px;color:#4E5664">{{ RT.source }}</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 80px;border-top:1px solid #D8D5CE;padding-top:28px;margin-top:12px"><h3 style="margin:0;font-size:12px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#7A6235">{{ INV.disclosureH }}</h3><div style="display:flex;flex-direction:column;gap:10px;max-width:820px"><sc-for list="{{ disclosure }}" as="d"><p style="margin:0;font-size:13px;color:#4E5664;line-height:1.7">{{ d }}</p></sc-for></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 80px"><h2 id="disc-h" style="margin:0;font-size:12px;font-weight:600;letter-spacing:var(--els);text-transform:uppercase;color:#7A6235">{{ INV.disclosureH }}</h2><div style="display:flex;flex-direction:column;gap:10px;max-width:820px"><sc-for list="{{ disclosure }}" as="d"><p style="margin:0;font-size:13px;color:#4E5664;line-height:1.7">{{ d }}</p></sc-for></div></div>
 </div>
 </section>
 <section aria-labelledby="iexp-h" style="padding:clamp(64px,9vw,120px) 0">
@@ -233,7 +225,7 @@ window.__resources = {
 <p style="margin:0;max-width:640px;font-size:clamp(17px,1.4vw,20px);line-height:1.65;color:#CFC9BD;text-wrap:pretty">{{ fund.lead }}</p>
 </div>
 <div style="aspect-ratio:16/11;overflow:hidden;position:relative;background:#0F1A29;animation:lbhFade 1.2s .2s both">
-<sc-if value="{{ fund.isPhoto }}"><img src="{{ fund.heroSrc }}" alt="{{ fund.heroAlt }}" width="1600" height="900" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{ fund.isPhoto }}"><img src="{{ fund.heroSrc }}" alt="{{ fund.heroAlt }}" width="1600" height="900" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ fund.heroCap }}"><span style="position:absolute;bottom:8px;inset-inline-end:10px;font-size:11px;line-height:1.4;color:#EEE9DF;background:rgba(10,20,33,.6);padding:2px 8px">{{ fund.heroCap }}</span></sc-if>
 <sc-if value="{{ fund.isDan }}"><svg viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{ fund.visualAlt }}" style="width:100%;height:100%;display:block"><rect width="400" height="275" fill="#13233A"></rect><path d="M-10 210 C 80 210, 110 130, 200 130 S 330 66, 410 66" fill="none" stroke="#C2A36B" strokeWidth="3"></path><path d="M-10 245 C 90 240, 150 186, 230 184 S 340 154, 410 140" fill="none" stroke="#5E86B8" strokeWidth="2"></path><path d="M-10 165 C 60 165, 120 88, 210 77 S 320 33, 410 26" fill="none" stroke="#3B5A80" strokeWidth="2" strokeDasharray="6 7"></path><circle cx="200" cy="130" r="8" fill="#0E1724" stroke="#C2A36B" strokeWidth="3"></circle><circle cx="96" cy="190" r="5" fill="#C2A36B"></circle><circle cx="312" cy="86" r="5" fill="#C2A36B"></circle><circle cx="230" cy="184" r="5" fill="#5E86B8"></circle><circle cx="120" cy="216" r="4" fill="#5E86B8"></circle></svg></sc-if>
 <sc-if value="{{ fund.isMankai }}"><svg viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{ fund.visualAlt }}" style="width:100%;height:100%;display:block"><rect width="400" height="275" fill="#14281F"></rect><circle cx="60" cy="60" r="16" fill="#7FA66A" fillOpacity=".85"></circle><circle cx="84" cy="70" r="11" fill="#9CC47F" fillOpacity=".8"></circle><circle cx="140" cy="140" r="22" fill="#6E9A5B" fillOpacity=".7"></circle><circle cx="170" cy="122" r="12" fill="#A9CF8B" fillOpacity=".8"></circle><circle cx="250" cy="86" r="18" fill="#7FA66A" fillOpacity=".75"></circle><circle cx="276" cy="102" r="9" fill="#BFE09F" fillOpacity=".8"></circle><circle cx="320" cy="186" r="24" fill="#6E9A5B" fillOpacity=".65"></circle><circle cx="350" cy="164" r="12" fill="#9CC47F" fillOpacity=".8"></circle><circle cx="90" cy="220" r="14" fill="#7FA66A" fillOpacity=".7"></circle><circle cx="220" cy="222" r="10" fill="#A9CF8B" fillOpacity=".75"></circle><circle cx="200" cy="40" r="8" fill="#BFE09F" fillOpacity=".7"></circle><circle cx="370" cy="40" r="10" fill="#7FA66A" fillOpacity=".6"></circle><circle cx="30" cy="150" r="7" fill="#BFE09F" fillOpacity=".7"></circle></svg></sc-if>
 </div>
@@ -244,7 +236,7 @@ window.__resources = {
 <section aria-label="{{ b.h }}" style="background:{{ b.bg }};color:{{ b.fg }};padding:{{ b.pad }}">
 <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:flex;flex-direction:column;gap:32px">
 <h2 style="margin:0;font-family:var(--fh);font-weight:var(--hw);letter-spacing:var(--ls);font-size:calc(var(--hs) * clamp(26px,2.8vw,40px));line-height:1.12">{{ b.h }}</h2>
-<sc-if value="{{ b.hasImg }}"><figure style="margin:0;display:flex;flex-direction:column;gap:8px"><img src="{{ b.imgSrc }}" alt="{{ b.imgAlt }}" loading="lazy" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;display:block"><figcaption style="font-size:12px;color:#8E96A3">{{ ui.illus }}</figcaption></figure></sc-if>
+<sc-if value="{{ b.hasImg }}"><figure style="margin:0;display:flex;flex-direction:column;gap:8px"><img src="{{ b.imgSrc }}" alt="{{ b.imgAlt }}" loading="lazy" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;display:block"><figcaption style="font-size:12px;color:#8E96A3">{{ b.imgCap }}<sc-if value="{{ b.capUrl }}"> · <a href="{{ b.capUrl }}" rel="license noopener" target="_blank" style="color:inherit">{{ b.capLic }}</a></sc-if></figcaption></figure></sc-if>
 
 <sc-if value="{{ b.isStats }}"><ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px 28px"><sc-for list="{{ b.items }}" as="s"><li style="border-top:1px solid rgba(194,163,107,.55);padding-top:20px;display:flex;flex-direction:column;gap:8px"><span dir="ltr" style="align-self:flex-start;font:500 clamp(40px,4.4vw,60px)/1 Oswald,sans-serif;color:#EEE9DF">{{ s.v }}</span><span style="font-size:16px;font-weight:600;color:#C2A36B">{{ s.u }}</span><span style="font-size:15px;color:#A9AFB8;line-height:1.5">{{ s.l }}</span></li></sc-for></ul></sc-if>
 
@@ -602,13 +594,13 @@ class Component extends DCLogic {
     const arrow = lang === 'he' ? '←' : '→';
     const num = (i) => String(i + 1).padStart(2, '0');
     const tone = (this.props.portraits ?? 'grayscale') === 'grayscale' ? 'grayscale(1)' : 'none';
-    const pic = (id, w) => id && C.images[id] ? { src: this.asset('assets/img/v2/' + id + '-' + w + '.webp'), alt: C.images[id][lang] } : { src: '', alt: '' };
+    const pic = (id, w) => { const m = id && C.images[id]; if (!m) return { src: '', alt: '', cap: '', capUrl: '', capLic: '', credit: '' }; const cr = m.credit ? m.credit[lang] : ''; return { src: this.asset('assets/img/v2/' + id + '-' + w + '.webp'), alt: m[lang], cap: cr || ui.illus, credit: cr, capUrl: m.license ? m.license.url : '', capLic: m.license ? m.license.label : '' }; };
     const pub = C.people.filter(p => p.published);
     const people = pub.map(p => ({ slug: p.slug, href: href('team/' + p.slug), img: this.asset(p.img), name: p[lang].name, title: p[lang].title, card: p[lang].card, summary: p[lang].summary, alt: p[lang].name + ', ' + p[lang].title + ', LBH', isFounder: C.founders.includes(p.slug) }));
     const bySlug = Object.fromEntries(people.map(p => [p.slug, p]));
     const founders = people.filter(p => p.isFounder), members = people.filter(p => !p.isFounder);
     const funds = C.funds.filter(f => f.published).map((f) => { const L = f[lang]; return { slug: f.slug, href: href('investments/' + f.slug), name: L.name, eyebrow: L.eyebrow, sector: L.sector, short: L.short, title: L.title, lead: L.lead, visualAlt: L.visualAlt,
-      image: pic(f.card, 800).src, imgAlt: pic(f.card, 800).alt, heroSrc: pic(f.hero, 1600).src, heroAlt: pic(f.hero, 1600).alt, isPhoto: f.visual === 'photo', isDan: f.visual === 'dan', isMankai: f.visual === 'mankai', leaders: f.leaders }; });
+      image: pic(f.card, 800).src, imgAlt: pic(f.card, 800).alt, heroSrc: pic(f.hero, 1600).src, heroAlt: pic(f.hero, 1600).alt, heroCap: pic(f.hero, 1600).credit, isPhoto: f.visual === 'photo', isDan: f.visual === 'dan', isMankai: f.visual === 'mankai', leaders: f.leaders }; });
     const fundBySlug = Object.fromEntries(funds.map(f => [f.slug, f]));
     const nav = ui.nav.map(([k, l]) => { const cur = key === k || (key === 'profile' && k === 'team') || (key === 'fund' && k === 'investments'); return { href: href(k === 'home' ? '' : k), label: l, aria: cur ? 'page' : undefined, color: cur ? '#EEE9DF' : '#B9B4A9', border: cur ? '#C2A36B' : 'transparent' }; });
     const crumbs = this.crumbData(lang).map((c, i, a) => ({ label: c.label, href: this.link(c.path), link: i < a.length - 1, last: i === a.length - 1 }));
@@ -635,7 +627,7 @@ class Component extends DCLogic {
         const t = b.type, theme = themeOf[t] || dark;
         const o = { h: b.h, bg: theme.bg, fg: theme.fg, isStats: t === 'stats', isText: t === 'text', isChart: t === 'chart', isEngines: t === 'engines', isAssets: t === 'assets', isCorridor: t === 'corridor', isReturns: t === 'returns', isCallout: t === 'callout',
           isTimeline: t === 'timeline', isSplit: t === 'split', isDeal: t === 'deal', isStages: t === 'stages', isFaq: t === 'faq', isSources: t === 'sources' };
-        if (b.img) { const im = pic(b.img, 1600); o.hasImg = true; o.imgSrc = im.src; o.imgAlt = im.alt; }
+        if (b.img) { const im = pic(b.img, 1600); o.hasImg = true; o.imgSrc = im.src; o.imgAlt = im.alt; o.imgCap = im.cap; o.capUrl = im.capUrl; o.capLic = im.capLic; }
         if (t === 'stats') o.items = b.items.map(([v, u, l]) => ({ v, u, l }));
         if (t === 'text' || t === 'callout') o.p = b.p;
         if (t === 'chart') { const max = Math.max(...b.bars.map(x => x[1])); o.unit = b.unit; o.mult = b.mult; o.multL = b.multL; o.note = b.note;
@@ -675,7 +667,7 @@ class Component extends DCLogic {
 
     const heroMap = { about: C.about[lang], investments: C.investments[lang], strategy: C.strategy[lang], team: C.team[lang], media: C.media[lang] };
     let hero = null;
-    if (heroMap[key]) { const im = pic(C.pageImages[key], 1600); hero = { h1: heroMap[key].h1, lead: heroMap[key].lead, hasImg: !!im.src, img: im.src, alt: im.alt }; }
+    if (heroMap[key]) { const im = pic(C.pageImages[key], 1600); hero = { h1: heroMap[key].h1, lead: heroMap[key].lead, hasImg: !!im.src, img: im.src, alt: im.alt, cap: im.cap }; }
     else if (C.legal[key]) hero = { h1: C.legal[key][lang].h1, lead: '' };
     else if (key === 'notfound') hero = { h1: ui.notFoundH, lead: ui.notFoundP };
 

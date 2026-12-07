@@ -4,9 +4,9 @@
 
 Key facts (with dates; sources are linked on each page):
 - Dan: 2019 agreement by Value Base and the LBH Infrastructure fund to acquire 40% of Dan at ~NIS 1.26bn; holding increased to 50% in 2021. Control of Dan Transportation sold in 2026 (signed February, Value LBH's holdings sold by end of June) at an effective valuation of ~NIS 2.8bn, as reported. Dan Real Estate was separated and retained; an MOU for a merger with Dunietz Elad was signed in August 2026, followed by a binding agreement; the transaction has not yet been completed.
-- Gadot: Value LBH funds acquired ~42% in September 2021 (group data; ~49% today). Gadot and Adani Ports won the Haifa Port privatization in July 2022 (~NIS 4bn; Adani 70%, Gadot 30%). NIS 315m rights offering at Gadot in January 2023.
-- Hinoman (Mankai): acquired in 2022 in a court-supervised process for ~NIS 6m by an investor group led by the founders (74%) with Kibbutz Be'eri (26%).
-- Figures marked "group data" (IRR, TVPI, DPI, AUM NIS 5.8bn) come from LBH and are not audited public filings.
+- Gadot: Value LBH funds acquired ~42% in September 2021 (group data; ~49% today). Gadot and Adani Ports won the Haifa Port privatization in July 2022 (~NIS 3.85bn; Adani 70%, Gadot 30%). NIS 315m rights offering at Gadot in January 2023.
+- Hinoman (Mankai): acquired from the court in 2022 for ~NIS 6m by Shimon Ben Hamo and Ofer Linchevski. A dedicated fund raised NIS 50m from 22 investors to develop the company. Hinoman is wholly owned by the Hinoman partnership; its Mankai-growing subsidiary is held 74% by the partnership and 26% by Kibbutz Be'eri.
+- Figures marked "group data" (such as AUM of NIS 5.8bn) come from LBH and are not audited public filings.
 
 ## Organization
 - [About LBH, facts and FAQ](https://benhorinalexandrovitz.github.io/lbh-site/en/about/)
@@ -17,7 +17,7 @@ Key facts (with dates; sources are linked on each page):
 ## Investments
 - [Dan Transportation and Dan Real Estate](https://benhorinalexandrovitz.github.io/lbh-site/en/investments/dan/)
 - [Gadot and Haifa Port](https://benhorinalexandrovitz.github.io/lbh-site/en/investments/gadot/)
-- [Mankai and Hinoman](https://benhorinalexandrovitz.github.io/lbh-site/en/investments/mankai/)
+- [Hinoman (Mankai)](https://benhorinalexandrovitz.github.io/lbh-site/en/investments/mankai/)
 
 ## Team
 - [Shimon Ben Hamo, Founding Partner](https://benhorinalexandrovitz.github.io/lbh-site/en/team/shimon-ben-hamo/)
